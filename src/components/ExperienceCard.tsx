@@ -9,7 +9,7 @@ function markUp(text: string): ReactNode[] {
     /^\d+%$/.test(part) ? (
       <span
         key={i}
-        className="mx-0.5 inline-block -rotate-2 rounded-[50%_45%_55%_45%/55%_50%_50%_45%] border-2 border-pen px-1.5 font-extrabold text-ink"
+        className="font-extrabold text-ink"
       >
         {part}
       </span>
@@ -23,7 +23,7 @@ export default function ExperienceCard({ item }: { item: ExperienceItem }) {
   const ref = useReveal<HTMLElement>();
 
   return (
-    <article ref={ref} className="relative grid gap-5 border-t border-ink/20 pt-8 before:absolute before:-top-[5px] before:left-0 before:size-2.5 before:rounded-full before:bg-pen before:content-[''] md:grid-cols-[260px_1fr] md:gap-10">
+    <article ref={ref} className="relative grid gap-5 border-t border-ink/20 pt-8 before:absolute before:-top-[5px] before:left-0 before:size-2.5 before:rounded-full before:bg-ink before:content-[''] md:grid-cols-[260px_1fr] md:gap-10">
       <div className="flex items-center gap-4 md:items-start">
         <img
           src={item.logo}

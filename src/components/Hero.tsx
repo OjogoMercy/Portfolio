@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import { ArrowDown, Download } from "lucide-react";
-import { RESUME_URL } from "./Database";
+import { ArrowDown } from "lucide-react";
 
 const noteClass =
   "intro-note mt-3 text-center font-hand text-2xl leading-[1.05] font-bold text-pen md:absolute md:mt-0 md:w-[130px]";
@@ -94,59 +93,40 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pt-10 pb-16 sm:px-10 lg:grid-cols-2 lg:gap-6 lg:pt-16 lg:pb-24"
+      className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pt-8 pb-14 sm:px-10 lg:grid-cols-2 lg:gap-6 lg:pt-10 lg:pb-16"
     >
       <div className="flex flex-col gap-5">
-        <p
-          style={step(0)}
-          className="intro-step text-sm font-bold tracking-[0.14em] text-ink-muted uppercase"
-        >
-          Mercy Ojogo · Mobile and Full-Stack Engineer
-        </p>
         <h1
-          style={step(1)}
-          className="intro-step text-4xl leading-[1.04] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl xl:text-7xl"
+          style={step(0)}
+          className="intro-step text-3xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl"
         >
           I build mobile products that start with{" "}
-          <span className="hl">better questions</span>.
+          better questions.
         </h1>
         <p
-          style={step(2)}
+          style={step(1)}
           className="intro-step max-w-[34rem] text-lg leading-relaxed text-ink-soft"
         >
-          I design and build maintainable mobile products that solve user and
-          product problems, working with React Native, TypeScript, Node.js and
-          PostgreSQL.
+          Mobile engineer building Ojiva, a maternal and child health app, and
+          shipping the KYC onboarding flow at Ransact, a fintech. React Native
+          and TypeScript on the front, Node.js and PostgreSQL behind it.
         </p>
         <p
-          style={step(3)}
-          className="intro-step inline-flex items-center gap-2 text-sm font-bold"
+          style={step(2)}
+          className="intro-step text-sm font-bold"
         >
-          <span
-            aria-hidden="true"
-            className="size-2 rounded-full bg-[#1f8a4c]"
-          />
           Open to remote roles
         </p>
         <div
-          style={step(4)}
+          style={step(3)}
           className="intro-step flex flex-wrap items-center gap-x-6 gap-y-4"
         >
           <a
             href="#projects"
-            className={`${tap} inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 font-bold text-white shadow-[4px_4px_0_var(--color-sky)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_var(--color-sky)]`}
+            className={`${tap} inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 font-bold text-white shadow-hard hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-hard-sm`}
           >
             View my work
             <ArrowDown aria-hidden="true" className="size-4" />
-          </a>
-          <a
-            href={RESUME_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${tap} inline-flex items-center gap-2 font-bold underline decoration-marker decoration-[3px] underline-offset-[6px]`}
-          >
-            <Download aria-hidden="true" className="size-4" />
-            Download resume
           </a>
         </div>
       </div>
@@ -155,14 +135,14 @@ export default function Hero() {
         ref={stageRef}
         className="relative mx-auto w-full max-w-130 touch-pan-y select-none"
       >
-        <div ref={deviceRef} className="relative mx-auto w-62.5">
+        <div ref={deviceRef} className="relative mx-auto w-52 lg:w-56">
           <div className="intro-phone">
             <div className="sway">
               <div
                 ref={tiltRef}
                 className="relative transition-transform duration-200 ease-out will-change-transform"
               >
-                <div className="overflow-hidden rounded-[38px] border-[7px] border-ink bg-white shadow-[7px_8px_0_rgb(20_33_61/0.18)]">
+                <div className="overflow-hidden rounded-[38px] border-[7px] border-ink bg-white shadow-hard">
                   <img
                     src="/OjivaHomescreen.jpg"
                     width={720}
@@ -179,7 +159,7 @@ export default function Hero() {
                   viewBox="0 0 200 40"
                   preserveAspectRatio="none"
                   fill="none"
-                  stroke="#d23a40"
+                  stroke="var(--color-pen)"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   style={delay(0.9)}
@@ -205,7 +185,7 @@ export default function Hero() {
               height="34"
               viewBox="0 0 64 34"
               fill="none"
-              stroke="#d23a40"
+              stroke="var(--color-pen)"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -228,7 +208,7 @@ export default function Hero() {
               height="34"
               viewBox="0 0 64 34"
               fill="none"
-              stroke="#d23a40"
+              stroke="var(--color-pen)"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -251,7 +231,7 @@ export default function Hero() {
               height="34"
               viewBox="0 0 64 34"
               fill="none"
-              stroke="#d23a40"
+              stroke="var(--color-pen)"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -265,7 +245,7 @@ export default function Hero() {
 
           <figure
             ref={photoRef}
-            className="intro-polaroid relative mx-auto mt-8 w-[150px] rotate-[5deg] border border-ink bg-white p-[7px] pb-7 shadow-[4px_5px_0_rgb(20_33_61/0.18)] before:absolute before:-top-3 before:left-1/2 before:h-5 before:w-16 before:-translate-x-1/2 before:-rotate-[4deg] before:bg-marker/80 before:content-[''] md:absolute md:-bottom-6 md:left-[calc(100%-30px)] md:mt-0"
+            className="intro-polaroid relative mx-auto mt-8 w-[150px] rotate-[5deg] border border-ink bg-white p-[7px] pb-7 shadow-hard before:absolute before:-top-3 before:left-1/2 before:h-5 before:w-16 before:-translate-x-1/2 before:-rotate-[4deg] before:bg-ink/15 before:content-[''] md:absolute md:-bottom-6 md:left-[calc(100%-30px)] md:mt-0"
           >
             <img
               src="/MyPicture.jpg"

@@ -17,10 +17,10 @@ export default function ProjectCard({
   return (
     <article
       ref={ref}
-      className="relative flex flex-col gap-4 border border-ink bg-white p-4 pb-6 shadow-[5px_5px_0_var(--color-ink)] transition-[translate,box-shadow] duration-200 hover:shadow-[7px_8px_0_var(--color-ink)] active:-translate-y-1 motion-safe:hover:-translate-y-1 before:absolute before:-top-2.5 before:left-1/2 before:size-4 before:-translate-x-1/2 before:rounded-full before:border-2 before:border-ink before:bg-pen before:content-['']"
+      className="relative flex flex-col gap-4 border border-ink bg-white p-4 pb-6 shadow-hard transition-[translate,box-shadow] duration-200 hover:shadow-[6px_6px_0_var(--color-ink)] active:-translate-y-1 motion-safe:hover:-translate-y-1 before:absolute before:-top-2.5 before:left-1/2 before:size-4 before:-translate-x-1/2 before:rounded-full before:border-2 before:border-ink before:bg-white before:content-['']"
     >
       {item.badge && (
-        <span className="absolute -top-4 -right-3 rotate-[4deg] rounded-md border-2 border-pen bg-white px-2.5 py-1 text-xs leading-none font-extrabold tracking-wider text-pen uppercase">
+        <span className="absolute -top-4 -right-3 rotate-[4deg] rounded-md border-2 border-ink bg-white px-2.5 py-1 text-xs leading-none font-extrabold tracking-wider text-ink uppercase">
           {item.badge}
         </span>
       )}
@@ -58,7 +58,7 @@ export default function ProjectCard({
             href={item.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto inline-flex w-fit items-center gap-1.5 pt-2 font-bold underline decoration-marker decoration-[3px] underline-offset-4"
+            className="mt-auto inline-flex w-fit items-center gap-1.5 pt-2 font-bold underline decoration-2 underline-offset-4"
           >
             {projectLinkLabel(item.link)}
             <ArrowUpRight aria-hidden="true" className="size-4" />

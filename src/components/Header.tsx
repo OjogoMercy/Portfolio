@@ -82,7 +82,7 @@ export default function Header() {
               aria-current={active === id ? "true" : undefined}
               className={`relative z-0 hidden text-[15px] font-semibold md:inline ${
                 active === id
-                  ? "text-ink after:absolute after:inset-x-[-3px] after:bottom-0 after:-z-10 after:h-2 after:bg-marker"
+                  ? "text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-ink"
                   : "text-ink-soft hover:text-ink"
               }`}
             >
@@ -107,7 +107,7 @@ export default function Header() {
             href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-ink bg-white px-3.5 py-1.5 text-[15px] font-bold shadow-[3px_3px_0_var(--color-ink)] transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_var(--color-ink)] active:scale-95"
+            className="rounded-md border border-ink bg-white px-3.5 py-1.5 text-[15px] font-bold shadow-hard-sm transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-none active:scale-95"
           >
             Resume
           </a>

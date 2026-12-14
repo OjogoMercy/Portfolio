@@ -116,7 +116,7 @@ export const experience: ExperienceItem[] = [
     company: "CowryWise",
     role: "Campus Ambassador",
     period: "Apr 2025 – Present",
-    location: "Ogbomosho, Nigeria",
+    location: "Nigeria",
     logo: "/cowry.webp",
     highlights: [
       "Served as a tech advocate, promoting digital financial tools and onboarding users through peer-led sessions",
@@ -130,7 +130,7 @@ export const experience: ExperienceItem[] = [
     company: "Cephas ICT Hub",
     role: "Mobile Application Developer",
     period: "Apr 2025 – Dec 2025",
-    location: "Ogbomosho, Nigeria",
+    location: "Nigeria",
     logo: "/Cephas.jpg",
     highlights: [
       "Developed mobile applications using React Native, Expo, AsyncStorage, Redux Toolkit, and Zustand",

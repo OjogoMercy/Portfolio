@@ -27,7 +27,7 @@ function Group({ duplicate = false }: { duplicate?: boolean }) {
       {metrics.map(({ value, label }) => (
         <li key={label} className="flex items-center">
           <div className="flex items-baseline gap-3 px-7 py-7 sm:px-9">
-            <span className="text-4xl leading-none font-extrabold tracking-tight whitespace-nowrap sm:text-5xl">
+            <span className="font-display text-4xl leading-none font-extrabold tracking-tight whitespace-nowrap sm:text-5xl">
               {value}
             </span>
             <span className="max-w-[12rem] text-sm leading-snug font-semibold text-paper/75">
@@ -36,7 +36,7 @@ function Group({ duplicate = false }: { duplicate?: boolean }) {
           </div>
           <span
             aria-hidden="true"
-            className="size-1.5 shrink-0 rounded-full bg-pen"
+            className="size-1.5 shrink-0 rounded-full bg-paper/40"
           />
         </li>
       ))}

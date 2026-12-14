@@ -41,7 +41,7 @@ export default function FeaturedProject({
             href={item.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 font-bold text-white shadow-[4px_4px_0_var(--color-sky)] transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_var(--color-sky)] active:scale-95"
+            className="mt-8 inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 font-bold text-white shadow-hard transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-hard-sm active:scale-95"
           >
             {projectLinkLabel(item.link)}
             <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -57,7 +57,7 @@ export default function FeaturedProject({
               key={screen.src}
               className="flex w-[72%] shrink-0 snap-center flex-col gap-3 transition-transform duration-300 ease-out active:scale-[0.97] sm:w-auto sm:nth-2:mt-12 sm:motion-safe:hover:-translate-y-1.5"
             >
-              <div className="overflow-hidden rounded-[28px] border-[6px] border-ink bg-white shadow-[6px_7px_0_rgb(20_33_61/0.18)]">
+              <div className="overflow-hidden rounded-[28px] border-[6px] border-ink bg-white shadow-hard">
                 <img
                   src={screen.src}
                   alt={screen.alt}

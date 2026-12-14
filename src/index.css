@@ -2,7 +2,25 @@
 @import "@fontsource-variable/bricolage-grotesque";
 @import "@fontsource/caveat/700.css";
 
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/Switzer-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/Switzer-Extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
+  /* Display type: headlines, section and project titles, the pull quote, ribbon figures */
+  --font-display: "Switzer", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   /* Handwriting is reserved for annotations on screenshots and the photo caption */
   --font-hand: "Caveat", "Segoe Print", cursive;
@@ -14,7 +32,12 @@
   --color-ink-muted: #4b5b7c;
   --color-marker: #ffe14d;
   --color-pen: #d23a40;
-  --color-sky: #5ec8ff;
+  /* Roles: ink = structure and actions, marker = text selection only,
+     pen = handwritten annotations only */
+
+  /* One shadow style for everything that sits above the page */
+  --shadow-hard: 4px 4px 0 var(--color-ink);
+  --shadow-hard-sm: 2px 2px 0 var(--color-ink);
 }
 
 @layer base {
@@ -27,6 +50,12 @@
     html {
       scroll-behavior: auto;
     }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 
   body {
@@ -50,17 +79,6 @@
   }
 }
 
-/* Marker-pen highlight behind a phrase */
-@utility hl {
-  background-image: linear-gradient(
-    transparent 58%,
-    var(--color-marker) 58%,
-    var(--color-marker) 92%,
-    transparent 92%
-  );
-  padding-inline: 2px;
-}
-
 /* Metrics ribbon: two identical groups, so moving by half the track loops seamlessly */
 @keyframes ribbon {
   to {
@@ -73,7 +91,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: var(--color-pen);
+  background: var(--color-ink);
   transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;

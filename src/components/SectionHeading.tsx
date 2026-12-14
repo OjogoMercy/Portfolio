@@ -9,7 +9,7 @@ export default function SectionHeading({ children }: { children: ReactNode }) {
       ref={ref}
       className="text-4xl leading-none font-extrabold tracking-tight sm:text-5xl"
     >
-      <span className="hl">{children}</span>
+      {children}
     </h2>
   );
 }
