@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
+import { RESUME_URL, socials } from "./Database";
+import ExternalLink from "./ExternalLink";
 
 const noteClass =
-  "intro-note mt-3 text-center font-hand text-2xl leading-[1.05] font-bold text-pen md:absolute md:mt-0 md:w-[130px]";
+  "intro-note hidden text-center font-hand text-2xl leading-[1.05] font-bold text-pen md:absolute md:block md:w-[130px]";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
@@ -72,11 +74,9 @@ export default function Hero() {
 
     const update = () => {
       frame = 0;
-      const y = Math.min(window.scrollY, 900);
-      device.style.translate = `0 ${(-y * 0.1).toFixed(1)}px`;
-      photo.style.translate = wide.matches
-        ? `0 ${(-y * 0.14).toFixed(1)}px`
-        : "";
+      const y = wide.matches ? Math.min(window.scrollY, 900) : 0;
+      device.style.translate = y ? `0 ${(-y * 0.1).toFixed(1)}px` : "";
+      photo.style.translate = y ? `0 ${(-y * 0.14).toFixed(1)}px` : "";
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -95,31 +95,38 @@ export default function Hero() {
       id="top"
       className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 pt-8 pb-14 sm:px-10 lg:grid-cols-2 lg:gap-6 lg:pt-10 lg:pb-16"
     >
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4">
+        <p style={step(0)} className="intro-step text-sm font-bold text-ink-muted">
+          Mercy Ojogo · Ibadan, Nigeria
+        </p>
         <h1
           style={step(0)}
-          className="intro-step text-3xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl"
+          className="intro-step text-4xl leading-[1.05] font-extrabold tracking-tight text-balance lg:text-5xl"
         >
-          I build mobile products that start with{" "}
-          better questions.
+          Mobile and <span className="whitespace-nowrap">Full-Stack</span> Engineer
         </h1>
         <p
           style={step(1)}
-          className="intro-step max-w-[34rem] text-lg leading-relaxed text-ink-soft"
+          className="intro-step max-w-[34rem] text-xl leading-snug font-semibold"
         >
-          Mobile engineer building Ojiva, a maternal and child health app, and
-          shipping the KYC onboarding flow at Ransact, a fintech. React Native
-          and TypeScript on the front, Node.js and PostgreSQL behind it.
+          I build products that start with better questions. React Native and
+          TypeScript on the front, Node.js, Express and PostgreSQL behind it.
         </p>
         <p
           style={step(2)}
-          className="intro-step text-sm font-bold"
+          className="intro-step hidden max-w-[34rem] leading-relaxed text-ink-soft md:block"
         >
-          Open to remote roles
+          Ojiva, my maternal and child health platform, is live on the web.
+          Ordvy, WhatsApp automation for small businesses, is close to launch.
+          At Ransact I am shipping KYC onboarding for a fintech app with 40+
+          screens.
+        </p>
+        <p style={step(2)} className="intro-step max-w-[34rem] text-sm font-bold">
+          Open to remote and hybrid roles: mobile, backend, frontend and web
         </p>
         <div
           style={step(3)}
-          className="intro-step flex flex-wrap items-center gap-x-6 gap-y-4"
+          className="intro-step flex flex-wrap items-center gap-4"
         >
           <a
             href="#projects"
@@ -128,14 +135,29 @@ export default function Hero() {
             View my work
             <ArrowDown aria-hidden="true" className="size-4" />
           </a>
+          <a
+            href={RESUME_URL}
+            download
+            className={`${tap} inline-flex items-center gap-2 rounded-md border border-ink bg-white px-5 py-3 font-bold shadow-hard-sm hover:translate-x-px hover:translate-y-px hover:shadow-none`}
+          >
+            Download resume
+            <Download aria-hidden="true" className="size-4" />
+          </a>
         </div>
+        <ul style={step(4)} className="intro-step flex flex-wrap gap-x-5 sm:gap-x-6">
+          {socials.map((link) => (
+            <li key={link.href}>
+              <ExternalLink link={link} />
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div
         ref={stageRef}
         className="relative mx-auto w-full max-w-130 touch-pan-y select-none"
       >
-        <div ref={deviceRef} className="relative mx-auto w-52 lg:w-56">
+        <div ref={deviceRef} className="relative mx-auto w-44 -translate-x-6 md:w-52 md:translate-x-0 lg:w-56">
           <div className="intro-phone">
             <div className="sway">
               <div
@@ -245,7 +267,7 @@ export default function Hero() {
 
           <figure
             ref={photoRef}
-            className="intro-polaroid relative mx-auto mt-8 w-[150px] rotate-[5deg] border border-ink bg-white p-[7px] pb-7 shadow-hard before:absolute before:-top-3 before:left-1/2 before:h-5 before:w-16 before:-translate-x-1/2 before:-rotate-[4deg] before:bg-ink/15 before:content-[''] md:absolute md:-bottom-6 md:left-[calc(100%-30px)] md:mt-0"
+            className="intro-polaroid absolute -right-16 -bottom-4 w-[118px] md:w-[150px] rotate-[5deg] border border-ink bg-white p-[7px] pb-7 shadow-hard before:absolute before:-top-3 before:left-1/2 before:h-5 before:w-16 before:-translate-x-1/2 before:-rotate-[4deg] before:bg-ink/15 before:content-[''] md:right-auto md:-bottom-6 md:left-[calc(100%-30px)]"
           >
             <img
               src="/MyPicture.jpg"

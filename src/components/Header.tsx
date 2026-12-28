@@ -4,7 +4,7 @@ import { RESUME_URL } from "./Database";
 
 const links = [
   { id: "projects", label: "Work" },
-  { id: "tools", label: "Tools" },
+  { id: "achievements", label: "Achievements" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
@@ -70,17 +70,17 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-grid bg-paper/90 backdrop-blur">
       <div ref={barRef} className="scroll-progress" aria-hidden="true" />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 sm:px-10">
-        <a href="#top" className="text-lg font-extrabold tracking-tight">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-10">
+        <a href="#top" className="text-base font-extrabold tracking-tight whitespace-nowrap sm:text-lg">
           Mercy Ojogo
         </a>
-        <nav aria-label="Sections" className="flex items-center gap-4 sm:gap-7">
+        <nav aria-label="Sections" className="flex items-center gap-2 sm:gap-4 lg:gap-7">
           {links.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
               aria-current={active === id ? "true" : undefined}
-              className={`relative z-0 hidden text-[15px] font-semibold md:inline ${
+              className={`relative z-0 hidden text-[15px] font-semibold lg:inline ${
                 active === id
                   ? "text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-ink"
                   : "text-ink-soft hover:text-ink"
@@ -94,7 +94,7 @@ export default function Header() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="grid size-10 place-items-center rounded-md border border-ink/30 bg-white md:hidden"
+            className="grid size-10 place-items-center rounded-md border border-ink/30 bg-white lg:hidden"
           >
             {menuOpen ? (
               <X aria-hidden="true" className="size-5" />
@@ -118,7 +118,7 @@ export default function Header() {
         <nav
           id="mobile-menu"
           aria-label="Sections"
-          className="border-t border-grid bg-paper px-5 pb-4 md:hidden"
+          className="border-t border-grid bg-paper px-5 pb-4 lg:hidden"
         >
           <ul>
             {links.map(({ id, label }) => (

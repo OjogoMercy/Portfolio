@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original files supplied for the site (the resume here still has private details)
+assets-inbox/
